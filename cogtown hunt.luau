@@ -174,7 +174,7 @@ local DEFAULTS = {
     wptime = 30,   -- lewati titik rute bila tak tercapai selama ini (detik)
     giveup = 25,   -- batas waktu mengejar 1 target sebelum diabaikan (detik)
     hold3 = 2,     -- lama tahan E untuk melepas skill 3 (detik)
-    sel = 0.15,    -- jeda setelah memilih skill (1/3) sebelum menekan E (detik)
+    sel = 1,       -- jeda setelah memilih skill (1/3) sebelum menekan E (detik) (v54: 1 dtk)
     drift = 80,    -- v49: bot sendiri lebih jauh dari ini dari garis rute -> kembali ke rute (0 = nonaktif)
     jumpmax = 6,   -- v52: tinggi maks gundukan / tembok yang masih bisa dilompati (studs)
     hop = 4.5,     -- v52: mulai lompat bila jarak ke gundukan / tembok <= ini (studs)
