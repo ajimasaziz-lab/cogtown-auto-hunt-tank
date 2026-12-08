@@ -1,4 +1,6 @@
---// Monster Hunt Auto Farm v53 (dari v52)
+--// Monster Hunt Auto Farm v54 (dari v53)
+--// Perubahan v54: klik "Q" (pakai senjata) setelah respawn sekarang 5 detik setelah respawn (sebelumnya langsung). Saat menekan START tetap langsung klik Q.
+--// v53 (dari v52)
 --// Perubahan v53: perjalanan dari tempat respawn ke rute patroli tidak lagi lompat terus (spam lompat dihapus; lompat hanya saat ada gundukan).
 --// v52 (dari v51)
 --// Perubahan v52:
@@ -139,6 +141,7 @@ local RESP_ROUTE = {
     Vector3.new(835.09, 110.11, 42.30),
 }
 local RESP_DELAY = 2
+local Q_DELAY = 5 -- v54: klik Q baru dilakukan sekian detik setelah respawn
 
 -- st: 1 = TARGET, 2 = HINDARI, 0 = ABAIKAN
 local MOBS = {
@@ -203,7 +206,7 @@ local curTarget, hl = nil, nil
 local ignored = {}
 
 local S = {
-    charAddedT = os.clock() - 10,
+    charAddedT = os.clock() - 10, qAt = 0,
     qChar = nil, needNearest = true,
     deadFlag = false, lastRespClick = -1e9, respClicks = 0,
     recovering = false,
@@ -1564,7 +1567,7 @@ local function mainStep()
     if os.clock() - S.charAddedT < 1.5 then return end
 
     -- klik Q (pakai senjata): sekali saat mulai & sekali setiap respawn
-    if S.qChar ~= char then
+    if S.qChar ~= char and os.clock() >= S.qAt then
         releaseMove()
         S.qChar = char
         if T.q then
@@ -1734,6 +1737,7 @@ end)
 table.insert(conns, lp.CharacterAdded:Connect(function(newChar)
     if not alive() then return end
     S.charAddedT = os.clock()
+    S.qAt = os.clock() + Q_DELAY -- v54: klik Q 5 dtk setelah respawn
     hookChar(newChar)
     S.deadFlag = false
     S.needNearest = true
@@ -1785,6 +1789,7 @@ local function setRunning(v)
         startBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
         S.recovering = false
         S.qChar = nil          -- klik Q lagi saat mulai
+        S.qAt = 0              -- v54: saat START langsung klik Q
         S.needNearest = true
         S.deadFlag = false
         S.lastS1, S.lastS3, S.lastClick, S.busyUntil = -1e9, -1e9, -1e9, 0
@@ -1830,7 +1835,7 @@ local function buildGui()
 
     local title = mk("TextLabel", {
         Size = UDim2.new(1, 0, 0, 26), BackgroundColor3 = Color3.fromRGB(45, 45, 55), BorderSizePixel = 0,
-        Text = "  Monster Hunt v53", TextColor3 = Color3.new(1, 1, 1),
+        Text = "  Monster Hunt v54", TextColor3 = Color3.new(1, 1, 1),
         Font = Enum.Font.GothamBold, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left,
     }, frame)
     mk("UICorner", { CornerRadius = UDim.new(0, 8) }, title)
